@@ -17,6 +17,7 @@ module.exports = async function handler(req, res) {
 
     const forwardParams = new URLSearchParams(parsedUrl.searchParams);
     forwardParams.delete("__path");
+    forwardParams.delete("path");
     const qs = forwardParams.toString();
     const upstreamUrl = `https://generativelanguage.googleapis.com/${targetPath}${qs ? `?${qs}` : ""}`;
 
